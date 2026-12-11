@@ -1,4 +1,5 @@
 {
+	"$schema": "https://www.schemastore.org/package.json",
 	"name": "@acdh-oeaw/keystatic-lib",
 	"version": "0.8.2",
 	"license": "MIT",
