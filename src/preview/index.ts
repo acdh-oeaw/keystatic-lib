@@ -15,6 +15,7 @@ export function useObjectUrl(params: UseObjectUrlParams | null) {
 
 	useEffect(() => {
 		if (data == null) {
+			// oxlint-disable-next-line react/set-state-in-effect -- resets the url of a revoked object url
 			setUrl(null);
 			return undefined;
 		}

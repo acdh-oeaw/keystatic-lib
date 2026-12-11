@@ -1,0 +1,23 @@
+{
+	"$schema": "./node_modules/oxlint/configuration_schema.json",
+	"categories": {
+		"correctness": "error"
+	},
+	"env": {
+		"node": true
+	},
+	"ignorePatterns": ["fixtures/dist-types/**"],
+	"options": {
+		"reportUnusedDisableDirectives": "error",
+		"typeAware": true
+	},
+	"overrides": [
+		{
+			"files": ["src/fields/**", "src/preview/**"],
+			"env": {
+				"browser": true
+			}
+		}
+	],
+	"plugins": ["jsx-a11y", "node", "react", "typescript"]
+}

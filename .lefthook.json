@@ -1,0 +1,19 @@
+{
+	"$schema": "./node_modules/lefthook/schema.json",
+	"pre-commit": {
+		"piped": true,
+		"jobs": [
+			{
+				"name": "lint",
+				"run": "pnpm exec oxlint --fix --no-error-on-unmatched-pattern {staged_files}",
+				"glob": "*.ts",
+				"stage_fixed": true
+			},
+			{
+				"name": "format",
+				"run": "pnpm exec oxfmt --no-error-on-unmatched-pattern {staged_files}",
+				"stage_fixed": true
+			}
+		]
+	}
+}
