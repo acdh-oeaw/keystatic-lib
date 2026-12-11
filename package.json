@@ -10,13 +10,17 @@
 		"node": "22.x || 24.x || 26.x"
 	},
 	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12.29.0",
+			"onFail": "download"
+		},
 		"runtime": {
 			"name": "node",
 			"version": "26.x",
 			"onFail": "download"
 		}
 	},
-	"packageManager": "pnpm@10.15.0",
 	"exports": {
 		".": "./dist/index.js",
 		"./fields/*": "./dist/fields/*.js",
