@@ -33,26 +33,28 @@
 		"validate": "run-s format:check lint:check types:check test"
 	},
 	"dependencies": {
-		"@sindresorhus/slugify": "^2.2.1",
-		"@types/mdx": "^2.0.13"
+		"@sindresorhus/slugify": "^4.0.1",
+		"@types/mdx": "^2.0.14"
 	},
 	"devDependencies": {
 		"@acdh-oeaw/tsconfig-lib": "^1.3.0",
+		"@arethetypeswrong/core": "^0.18.5",
 		"@changesets/changelog-github": "^2.0.1",
 		"@changesets/cli": "^3.1.0",
-		"@keystar/ui": "^0.7.19",
-		"@keystatic/core": "^0.5.48",
-		"@types/node": "^22.18.0",
-		"@types/react": "^19.1.11",
+		"@keystar/ui": "^0.10.2",
+		"@keystatic/core": "^0.6.10",
+		"@types/node": "^26.6.11",
+		"@types/react": "^19.3.3",
+		"@typescript/typescript6": "^6.0.2",
 		"lefthook": "^2.3.2",
-		"npm-run-all2": "^8.0.4",
+		"npm-run-all2": "^9.1.0",
 		"oxfmt": "^0.82.0",
 		"oxlint": "^1.97.0",
 		"oxlint-tsgolint": "^7.0.2009",
-		"react": "^19.1.1",
-		"tsdown": "^0.14.2",
-		"tsx": "^4.20.5",
-		"typescript": "^5.9.2"
+		"react": "^19.3.1",
+		"tsdown": "^0.23.9",
+		"tsx": "^4.23.15",
+		"typescript": "^7.0.2"
 	},
 	"peerDependencies": {
 		"@keystar/ui": "0.x",
@@ -67,7 +69,7 @@
 		},
 		"runtime": {
 			"name": "node",
-			"version": "26.x",
+			"version": "26.15.0",
 			"onFail": "download"
 		}
 	},

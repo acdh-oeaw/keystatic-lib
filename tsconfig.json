@@ -1,11 +1,12 @@
 {
-	"$schema": "https://json.schemastore.org/tsconfig",
+	"$schema": "https://www.schemastore.org/tsconfig.json",
 	"extends": "@acdh-oeaw/tsconfig-lib",
 	"compilerOptions": {
 		"declaration": false,
 		"jsx": "react-jsx",
 		"module": "preserve",
-		"moduleResolution": "bundler"
+		"moduleResolution": "bundler",
+		"types": ["node"]
 	},
 	"exclude": ["dist", "node_modules", "fixtures/dist-types"]
 }
