@@ -1,101 +1,80 @@
 {
+	"$schema": "https://www.schemastore.org/package.json",
 	"name": "@acdh-oeaw/keystatic-lib",
 	"version": "0.8.2",
 	"license": "MIT",
 	"repository": {
 		"url": "https://github.com/acdh-oeaw/keystatic-lib"
 	},
+	"files": [
+		"dist"
+	],
 	"type": "module",
-	"engines": {
-		"node": "22.x || 24.x || 26.x"
-	},
-	"devEngines": {
-		"runtime": {
-			"name": "node",
-			"version": "26.x",
-			"onFail": "download"
-		}
-	},
-	"packageManager": "pnpm@10.15.0",
+	"sideEffects": false,
 	"exports": {
 		".": "./dist/index.js",
 		"./fields/*": "./dist/fields/*.js",
 		"./preview": "./dist/preview/index.js",
 		"./reader": "./dist/reader.js"
 	},
-	"files": [
-		"dist"
-	],
-	"sideEffects": false,
 	"scripts": {
 		"build": "tsdown",
 		"changeset:add": "changeset add",
 		"changeset:status": "changeset status --verbose",
 		"ci:release": "changeset publish",
-		"ci:version": "changeset version && prettier \"**/CHANGELOG.md\" --write",
-		"format:check": "prettier . --cache --cache-location ./.prettiercache --check --ignore-path ./.gitignore",
-		"format:fix": "pnpm run format:check --write",
-		"lint:check": "eslint .",
-		"lint:fix": "pnpm run lint:check --fix",
-		"prepare": "run-s setup",
+		"ci:version": "changeset version",
+		"format:check": "oxfmt --check",
+		"format:fix": "oxfmt",
+		"lint:check": "oxlint",
+		"lint:fix": "oxlint --fix",
 		"prepublishOnly": "run-s validate build types:check:dist",
-		"setup": "is-in-ci || simple-git-hooks",
 		"test": "tsx --test --test-reporter spec",
 		"types:check": "tsc --noEmit",
 		"types:check:dist": "tsx ./scripts/check-dist-types.ts",
 		"validate": "run-s format:check lint:check types:check test"
 	},
 	"dependencies": {
-		"@sindresorhus/slugify": "^2.2.1",
-		"@types/mdx": "^2.0.13"
+		"@sindresorhus/slugify": "^4.0.1",
+		"@types/mdx": "^2.0.14"
+	},
+	"devDependencies": {
+		"@acdh-oeaw/tsconfig-lib": "^1.3.0",
+		"@arethetypeswrong/core": "^0.18.5",
+		"@changesets/changelog-github": "^2.0.1",
+		"@changesets/cli": "^3.1.0",
+		"@keystar/ui": "^0.10.2",
+		"@keystatic/core": "^0.6.10",
+		"@types/node": "^26.6.11",
+		"@types/react": "^19.3.3",
+		"@typescript/typescript6": "^6.0.2",
+		"lefthook": "^2.3.2",
+		"npm-run-all2": "^9.1.0",
+		"oxfmt": "^0.82.0",
+		"oxlint": "^1.97.0",
+		"oxlint-tsgolint": "^7.0.2009",
+		"react": "^19.3.1",
+		"tsdown": "^0.23.9",
+		"tsx": "^4.23.15",
+		"typescript": "^7.0.2"
 	},
 	"peerDependencies": {
 		"@keystar/ui": "0.x",
 		"@keystatic/core": "0.x",
 		"react": "19.x"
 	},
-	"devDependencies": {
-		"@acdh-oeaw/commitlint-config": "^2.0.0",
-		"@acdh-oeaw/eslint-config": "^2.0.9",
-		"@acdh-oeaw/eslint-config-node": "^2.0.9",
-		"@acdh-oeaw/eslint-config-react": "^2.0.13",
-		"@acdh-oeaw/prettier-config": "^2.0.1",
-		"@acdh-oeaw/tsconfig-lib": "^1.3.0",
-		"@changesets/changelog-github": "^0.5.1",
-		"@changesets/cli": "^2.29.6",
-		"@commitlint/cli": "^19.8.1",
-		"@keystar/ui": "^0.7.19",
-		"@keystatic/core": "^0.5.48",
-		"@types/node": "^22.18.0",
-		"@types/react": "^19.1.11",
-		"eslint": "^9.34.0",
-		"eslint-config-flat-gitignore": "^2.1.0",
-		"globals": "^16.3.0",
-		"is-in-ci": "^2.0.0",
-		"lint-staged": "^16.1.5",
-		"npm-run-all2": "^8.0.4",
-		"prettier": "^3.6.2",
-		"react": "^19.1.1",
-		"simple-git-hooks": "^2.13.1",
-		"tsdown": "^0.14.2",
-		"tsx": "^4.20.5",
-		"typescript": "^5.9.2",
-		"typescript-eslint": "^8.41.0"
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "^12.29.0",
+			"onFail": "download"
+		},
+		"runtime": {
+			"name": "node",
+			"version": "26.15.0",
+			"onFail": "download"
+		}
 	},
-	"commitlint": {
-		"extends": "@acdh-oeaw/commitlint-config"
-	},
-	"lint-staged": {
-		"*.ts": [
-			"eslint --fix",
-			"prettier --cache --cache-location ./.prettiercache --write"
-		],
-		"*.!(ts)": "prettier --cache --cache-location ./.prettiercache --ignore-unknown --write"
-	},
-	"prettier": "@acdh-oeaw/prettier-config",
-	"simple-git-hooks": {
-		"commit-msg": "pnpm exec commitlint --edit",
-		"pre-commit": "pnpm exec lint-staged",
-		"pre-push": "pnpm run validate"
+	"engines": {
+		"node": ">=22"
 	}
 }

@@ -20,7 +20,7 @@ import {
 	parseJsonConfigFileContent,
 	readConfigFile,
 	sys,
-} from "typescript";
+} from "@typescript/typescript6";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const configPath = join(root, "fixtures", "dist-types", "tsconfig.json");

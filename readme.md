@@ -34,7 +34,7 @@ export const Video = createComponent((paths, locale) => {
 	return wrapper({
 		label: "Video",
 		schema: {
-			/** ... */
+			// ...
 		},
 	});
 });
@@ -94,7 +94,7 @@ export const metadata = createSingleton("/metadata/", (paths, locale) => {
 		format: { data: "json" },
 		entryLayout: "form",
 		schema: {
-			/** ... */
+			// ...
 		},
 	});
 });
@@ -140,7 +140,7 @@ function getMdxContent(code: string, locale: Locale, baseUrl: URL) {
 		format: "mdx",
 		outputFormat: "function-body",
 		providerImportSource: "#",
-		/** ... */
+		// ...
 	});
 	const file = await processor.process(code);
 	return run(file, { ...runtime, baseUrl, useMDXComponents });
